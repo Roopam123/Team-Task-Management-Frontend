@@ -12,12 +12,14 @@ import TaskForm from "../components/tasks/TaskForm";
 const CreateTask = () => {
     const navigate = useNavigate();
 
+    // Toast notification state
     const [toast, setToast] = useState({
         open: false,
         message: "",
         severity: "success",
     });
 
+    // Create new task
     const handleCreate = async (data) => {
         try {
             await createTask(data);
@@ -29,6 +31,7 @@ const CreateTask = () => {
                 severity: "success",
             });
 
+            // Redirect after success message
             setTimeout(() => {
                 navigate("/");
             }, 1500);
@@ -49,6 +52,7 @@ const CreateTask = () => {
     return (
         <>
             <div className="edit-page">
+                {/* Reusable task form */}
                 <TaskForm
                     title="Create Task"
                     onSubmit={
@@ -67,6 +71,7 @@ const CreateTask = () => {
                 />
             </div>
 
+            {/* Success/Error notification */}
             <Snackbar
                 open={toast.open}
                 autoHideDuration={

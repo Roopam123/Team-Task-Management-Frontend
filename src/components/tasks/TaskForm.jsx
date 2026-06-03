@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 
 import {
     TextField,
@@ -20,6 +21,13 @@ const TaskForm = ({
     defaultValues,
     title
 }) => {
+    const navigate = useNavigate();
+
+    // Today's date for default due date
+    const today = new Date()
+        .toISOString()
+        .split("T")[0];
+
     const {
         register,
         handleSubmit,
@@ -31,10 +39,11 @@ const TaskForm = ({
             description: "",
             status: "Pending",
             priority: "Medium",
-            due_date: "",
+            due_date: today,
         },
     });
 
+    // Fill form when editing an existing task
     useEffect(() => {
         if (defaultValues) {
             reset({
@@ -52,11 +61,12 @@ const TaskForm = ({
                     defaultValues.due_date
                         ? defaultValues.due_date
                             .split("T")[0]
-                        : "",
+                        : today,
             });
         }
-    }, [defaultValues, reset]);
+    }, [defaultValues, reset, today]);
 
+    // Handle form submit
     const submitHandler = (data) => {
         const payload = {
             ...data,
@@ -65,6 +75,7 @@ const TaskForm = ({
                 data.priority.trim(),
         };
 
+        // Debugging purpose
         console.log(
             "Submitting Payload:",
             payload
@@ -78,6 +89,7 @@ const TaskForm = ({
             elevation={4}
             className="task-form-card"
         >
+            {/* Form heading */}
             <Typography
                 variant="h5"
                 className="form-title"
@@ -91,6 +103,7 @@ const TaskForm = ({
                 )}
             >
                 <Stack spacing={3}>
+                    {/* Task title input */}
                     <TextField
                         label="Task Title"
                         fullWidth
@@ -116,6 +129,7 @@ const TaskForm = ({
                         }
                     />
 
+                    {/* Task description input */}
                     <TextField
                         label="Description"
                         multiline
@@ -138,6 +152,7 @@ const TaskForm = ({
                         }
                     />
 
+                    {/* Status dropdown */}
                     <TextField
                         select
                         label="Status"
@@ -172,6 +187,7 @@ const TaskForm = ({
                         )}
                     </TextField>
 
+                    {/* Priority dropdown */}
                     <TextField
                         select
                         label="Priority"
@@ -206,6 +222,7 @@ const TaskForm = ({
                         )}
                     </TextField>
 
+                    {/* Due date field */}
                     <TextField
                         label="Due Date"
                         type="date"
@@ -230,6 +247,7 @@ const TaskForm = ({
                         }
                     />
 
+                    {/* Action buttons */}
                     <div
                         className="form-actions"
                         style={{
@@ -238,13 +256,16 @@ const TaskForm = ({
                             gap: "10px",
                         }}
                     >
+                        {/* Go back to previous page */}
                         <Button
                             variant="outlined"
                             type="button"
+                            onClick={() => navigate(-1)}
                         >
                             Cancel
                         </Button>
 
+                        {/* Submit form */}
                         <Button
                             variant="contained"
                             type="submit"

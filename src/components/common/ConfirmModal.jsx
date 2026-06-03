@@ -6,8 +6,7 @@ import {
     Button,
     Typography,
 } from "@mui/material";
-
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteIcon from "@mui/icons-material/Delete";
 
 const ConfirmModal = ({
     show,
@@ -34,7 +33,7 @@ const ConfirmModal = ({
                         700,
                 }}
             >
-                <DeleteOutlineIcon />
+                <DeleteIcon />
                 Delete Task
             </DialogTitle>
 
@@ -78,7 +77,7 @@ const ConfirmModal = ({
                     variant="contained"
                     color="error"
                     startIcon={
-                        <DeleteOutlineIcon />
+                        <DeleteIcon />
                     }
                 >
                     Delete

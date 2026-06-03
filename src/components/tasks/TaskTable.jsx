@@ -12,6 +12,7 @@ const TaskTable = ({
 }) => {
     const navigate = useNavigate();
 
+    // Status chip color
     const getStatusColor = (status) => {
         switch (status) {
             case "Completed":
@@ -23,6 +24,7 @@ const TaskTable = ({
         }
     };
 
+    // Priority chip color
     const getPriorityColor = (priority) => {
         switch (priority) {
             case "High":
@@ -36,6 +38,7 @@ const TaskTable = ({
         }
     };
 
+    // Table columns configuration
     const columns = [
         {
             field: "title",
@@ -77,6 +80,7 @@ const TaskTable = ({
             field: "due_date",
             headerName: "Due Date",
             flex: 1.5,
+            // Format date before displaying
             renderCell: (params) =>
                 new Date(
                     params.value
@@ -90,6 +94,7 @@ const TaskTable = ({
             flex: 1,
             renderCell: (params) => (
                 <>
+                    {/* Edit task */}
                     <IconButton
                         color="primary"
                         size="small"
@@ -102,6 +107,7 @@ const TaskTable = ({
                         <EditIcon />
                     </IconButton>
 
+                    {/* Delete task */}
                     <IconButton
                         color="error"
                         size="small"
@@ -129,6 +135,7 @@ const TaskTable = ({
                 boxShadow: "none",
             }}
         >
+            {/* Tasks data table */}
             <DataGrid
                 rows={tasks}
                 columns={columns}

@@ -17,8 +17,8 @@ import TaskTable from "../components/tasks/TaskTable";
 import TaskFilters from "../components/tasks/TaskFilters";
 import Loader from "../components/common/Loader";
 import "../../src/styles/dashboard.css";
-
-const API_URL = "http://localhost:5000/api/tasks";
+import ConfirmModal from "../components/common/ConfirmModal";
+import BASE_URL from "../utils/api";
 
 const Dashboard = () => {
     const [tasks, setTasks] = useState([]);
@@ -26,8 +26,13 @@ const Dashboard = () => {
     const [status, setStatus] = useState("");
     const [priority, setPriority] = useState("");
     const [loading, setLoading] = useState(false);
+
     const navigate = useNavigate();
 
+    const [openDeleteModal, setOpenDeleteModal] = useState(false);
+    const [selectedTaskId, setSelectedTaskId] = useState(null);
+
+    // Fetch tasks based on current filters
     const fetchTasks = async () => {
         try {
             setLoading(true);
@@ -38,7 +43,7 @@ const Dashboard = () => {
             if (status?.trim()) params.status = status;
             if (priority?.trim()) params.priority = priority;
 
-            const response = await axios.get(API_URL, {
+            const response = await axios.get(`${BASE_URL}/tasks`, {
                 params,
             });
 
@@ -53,6 +58,38 @@ const Dashboard = () => {
         }
     };
 
+    // Open delete confirmation modal
+    const handleDeleteClick = (id) => {
+        setSelectedTaskId(id);
+        setOpenDeleteModal(true);
+    };
+
+    // Delete selected task
+    const handleDeleteConfirm = async () => {
+        try {
+            await axios.delete(`${BASE_URL}/tasks/${selectedTaskId}`);
+
+            setTasks((prev) =>
+                prev.filter(
+                    (task) =>
+                        task.id !== selectedTaskId
+                )
+            );
+
+            setOpenDeleteModal(false);
+            setSelectedTaskId(null);
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    // Close delete modal
+    const handleDeleteCancel = () => {
+        setOpenDeleteModal(false);
+        setSelectedTaskId(null);
+    };
+
+    // Reload tasks when filters change
     useEffect(() => {
         fetchTasks();
     }, [search, status, priority]);
@@ -60,6 +97,7 @@ const Dashboard = () => {
     return (
         <Container maxWidth="xl" sx={{ mt: 4 }}>
 
+            {/* Dashboard header */}
             <div className="dashboard-header">
                 <Typography
                     variant="h4"
@@ -77,6 +115,7 @@ const Dashboard = () => {
                 </Button>
             </div>
 
+            {/* Task summary cards */}
             <Grid
                 container
                 spacing={3}
@@ -137,6 +176,7 @@ const Dashboard = () => {
                 </Grid>
             </Grid>
 
+            {/* Filters section */}
             <Paper
                 elevation={3}
                 className="filter-paper"
@@ -151,6 +191,7 @@ const Dashboard = () => {
                 />
             </Paper>
 
+            {/* Tasks table */}
             <Paper
                 elevation={3}
                 className="table-paper"
@@ -160,13 +201,17 @@ const Dashboard = () => {
                 ) : (
                     <TaskTable
                         tasks={tasks}
-                        onDelete={(id) =>
-                            console.log(id)
-                        }
+                        onDelete={handleDeleteClick}
                     />
                 )}
             </Paper>
 
+            {/* Delete confirmation modal */}
+            <ConfirmModal
+                show={openDeleteModal}
+                onConfirm={handleDeleteConfirm}
+                onCancel={handleDeleteCancel}
+            />
         </Container>
     );
 };

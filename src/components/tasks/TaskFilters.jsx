@@ -17,6 +17,8 @@ const TaskFilters = ({
     priority,
     setPriority,
 }) => {
+
+    // Reset all applied filters
     const handleReset = () => {
         setSearch("");
         setStatus("");
@@ -36,7 +38,7 @@ const TaskFilters = ({
         >
             <Grid container spacing={2} alignItems="center">
 
-                {/* Search */}
+                {/* Search field */}
                 <Grid size={{ xs: 12, md: 5 }}>
                     <TextField
                         fullWidth
@@ -55,7 +57,7 @@ const TaskFilters = ({
                     />
                 </Grid>
 
-                {/* Status */}
+                {/* Status filter */}
                 <Grid size={{ xs: 12, sm: 6, md: 2.5 }}>
                     <TextField
                         select
@@ -72,7 +74,7 @@ const TaskFilters = ({
                     </TextField>
                 </Grid>
 
-                {/* Priority */}
+                {/* Priority filter */}
                 <Grid size={{ xs: 12, sm: 6, md: 2.5 }}>
                     <TextField
                         select
@@ -89,7 +91,7 @@ const TaskFilters = ({
                     </TextField>
                 </Grid>
 
-                {/* Reset */}
+                {/* Reset filters button */}
                 <Grid size={{ xs: 12, md: 2 }}>
                     <Button
                         fullWidth
